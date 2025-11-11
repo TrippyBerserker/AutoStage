@@ -1,0 +1,191 @@
+{
+  "_meta": {
+    "version": 1,
+    "scoring": {
+      "normalize_to_100": true,
+      "max_per_stack": 100
+    },
+    "notes": "Scaled down weights. lockfiles > build_tools > pkg_mgr > file_patterns > keywords"
+  },
+
+  "python": {
+    "weights": {
+      "file_patterns": 4,
+      "lockfiles": 40,
+      "build_tools": 25,
+      "pkg_mgr": 25,
+      "keywords": 1,
+      "framework_flags": 12
+    },
+    "file_patterns": [
+      "**/requirements.txt",
+      "**/requirements-*.txt",
+      "**/pyproject.toml",
+      "**/setup.py",
+      "**/Pipfile",
+      "**/environment.yml",
+      "**/*.py"
+    ],
+    "lockfiles": [
+      "**/poetry.lock",
+      "**/Pipfile.lock",
+      "**/conda-lock.yml"
+    ],
+    "build_tools": [
+      "**/tox.ini",
+      "**/noxfile.py",
+      "**/.flake8",
+      "**/mypy.ini",
+      "**/pytest.ini",
+      "**/pytest.cfg",
+      "**/setup.cfg"
+    ],
+    "pkg_mgr": ["pip","pipenv","poetry","conda"],
+    "keywords": ["import ","from ","#!/usr/bin/env python","#!/usr/bin/python","__main__"],
+    "framework_flags": {
+      "flask": ["from flask import","import flask"],
+      "fastapi": ["from fastapi import","import fastapi"],
+      "django": ["django.conf","manage.py","django.core"],
+      "streamlit": ["import streamlit","from streamlit import"],
+      "pytorch": ["import torch","from torch import"],
+      "tensorflow": ["import tensorflow","from tensorflow import"]
+    }
+  },
+
+  "node": {
+    "weights": {
+      "file_patterns": 4,
+      "lockfiles": 40,
+      "build_tools": 25,
+      "pkg_mgr": 25,
+      "keywords": 1,
+      "framework_flags": 12,
+      "typescript_variant": 18
+    },
+    "file_patterns": [
+      "**/package.json",
+      "**/vite.config.*",
+      "**/webpack.config.*",
+      "**/next.config.*",
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.mjs",
+      "**/*.cjs",
+      "**/tsconfig.json",
+      "**/*.ts",
+      "**/*.tsx"
+    ],
+    "lockfiles": [
+      "**/package-lock.json",
+      "**/yarn.lock",
+      "**/pnpm-lock.yaml",
+      "**/bun.lockb"
+    ],
+    "build_tools": [
+      "**/.babelrc",
+      "**/babel.config.*",
+      "**/.eslintrc*",
+      "**/.npmrc",
+      "**/.nvmrc"
+    ],
+    "pkg_mgr": ["npm","yarn","pnpm","bun"],
+    "keywords": ["require(","module.exports","import ","export ","#!/usr/bin/env node"],
+    "framework_flags": {
+      "react": ["import React","from 'react'","from \"react\""],
+      "nextjs": ["next/head","next/router","from 'next'"],
+      "express": ["require('express')","from 'express'"],
+      "nestjs": ["@nestjs/","NestFactory"],
+      "vite": ["from 'vite'","vite.config"],
+      "remix": ["@remix-run/"]
+    },
+    "typescript_variant": {
+      "ts_signals": ["**/tsconfig.json","**/*.ts","**/*.tsx"]
+    }
+  },
+
+  "java": {
+    "weights": {
+      "file_patterns": 4,
+      "lockfiles": 40,
+      "build_tools": 25,
+      "pkg_mgr": 25,
+      "keywords": 1,
+      "framework_flags": 12
+    },
+    "file_patterns": [
+      "**/pom.xml","**/build.gradle","**/build.gradle.kts","**/settings.gradle*","**/*.java","**/*.kt"
+    ],
+    "lockfiles": ["**/gradle.lockfile","**/.mvn/wrapper/maven-wrapper.properties"],
+    "build_tools": ["**/gradlew","**/mvnw","**/gradle.properties"],
+    "pkg_mgr": ["maven","gradle"],
+    "keywords": ["public static void main","class ","package "],
+    "framework_flags": {
+      "spring": ["org.springframework","@SpringBootApplication"],
+      "quarkus": ["io.quarkus"],
+      "micronaut": ["io.micronaut"]
+    }
+  },
+
+  "go": {
+    "weights": {
+      "file_patterns": 4,
+      "lockfiles": 40,
+      "build_tools": 25,
+      "pkg_mgr": 25,
+      "keywords": 1,
+      "framework_flags": 12
+    },
+    "file_patterns": ["**/go.mod","**/go.sum","**/*.go"],
+    "lockfiles": ["**/go.sum"],
+    "build_tools": ["**/.golangci.yml","**/.golangci.yaml"],
+    "pkg_mgr": ["go"],
+    "keywords": ["package main","func main()"],
+    "framework_flags": {
+      "gin": ["github.com/gin-gonic/gin"],
+      "echo": ["github.com/labstack/echo"],
+      "fiber": ["github.com/gofiber/fiber"]
+    }
+  },
+
+  "rust": {
+    "weights": {
+      "file_patterns": 4,
+      "lockfiles": 40,
+      "build_tools": 25,
+      "pkg_mgr": 25,
+      "keywords": 1,
+      "framework_flags": 12
+    },
+    "file_patterns": ["**/Cargo.toml","**/Cargo.lock","**/src/**/*.rs","**/*.rs"],
+    "lockfiles": ["**/Cargo.lock"],
+    "build_tools": ["**/.cargo/config","**/.cargo/config.toml"],
+    "pkg_mgr": ["cargo"],
+    "keywords": ["fn main()","use std::"],
+    "framework_flags": {
+      "axum": ["axum::","use axum::"],
+      "actix": ["actix_web::","use actix_web::"],
+      "rocket": ["rocket::","#[launch]"]
+    }
+  },
+
+  "php": {
+    "weights": {
+      "file_patterns": 4,
+      "lockfiles": 40,
+      "build_tools": 25,
+      "pkg_mgr": 25,
+      "keywords": 1,
+      "framework_flags": 12
+    },
+    "file_patterns": ["**/composer.json","**/*.php","**/.php-cs-fixer.dist.php","**/.php-cs-fixer.php"],
+    "lockfiles": ["**/composer.lock"],
+    "build_tools": ["**/phpunit.xml","**/phpunit.xml.dist"],
+    "pkg_mgr": ["composer"],
+    "keywords": ["<?php","use Illuminate\\","namespace "],
+    "framework_flags": {
+      "laravel": ["artisan","Illuminate\\","config/app.php"],
+      "symfony": ["symfony/","App\\Kernel"],
+      "yii": ["yiisoft/"]
+    }
+  }
+}
